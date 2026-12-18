@@ -37,7 +37,6 @@ async function submit() {
   <section class="contact" :style="{ '--sky': `url(${asset('images/bg-sky-castle.jpg')})` }">
     <header class="contact__head">
       <SectionTitle text="Contact" />
-      <p class="contact__sub">聯絡資訊 · Contact Information</p>
     </header>
 
     <div class="contact__body">
@@ -119,13 +118,6 @@ async function submit() {
   text-align: center;
   margin-bottom: clamp(1rem, 1.8vw, 1.6rem);
 }
-.contact__sub {
-  margin: 0.9rem 0 0;
-  font-size: 0.9rem;
-  letter-spacing: 0.2em;
-  color: var(--c-text-dim);
-}
-
 .contact__body {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

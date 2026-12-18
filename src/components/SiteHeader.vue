@@ -4,7 +4,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { asset } from '../utils'
 
 const links = [
-  { to: '/', label: 'Home' },
+  { to: '/', label: 'Work' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]

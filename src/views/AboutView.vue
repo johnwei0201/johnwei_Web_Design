@@ -35,9 +35,9 @@ const experience = [
 
 // 學歷（由新到舊）
 const education = [
-  { school: '銘傳大學', dept: '商業設計系', degree: '碩士畢業', period: '2013/9 – 2015/6' },
-  { school: '清雲技術學院', dept: '國際貿易科', degree: '二專畢業', period: '1999/9 – 2002/7' },
-  { school: '啟英工家', dept: '美工科', degree: '高職畢業', period: '1994/9 – 1997/7' },
+  { school: '銘傳大學', dept: '商業設計系', degree: '碩士畢', period: '2013/9 – 2015/6' },
+  { school: '清雲技術學院', dept: '國際貿易科', degree: '二專畢', period: '1999/9 – 2002/7' },
+  { school: '啟英工家', dept: '美工科', degree: '高職畢', period: '1994/9 – 1997/7' },
 ]
 </script>
 
@@ -45,7 +45,6 @@ const education = [
   <section class="about" :style="{ '--sky': `url(${asset('images/bg-sky-castle.jpg')})` }">
     <header class="about__head">
       <SectionTitle text="About" />
-      <p class="about__sub">關於我 · About Me</p>
     </header>
 
     <!-- 兩欄對齊的 2×2 格：同一列的面板等高 -->
@@ -56,8 +55,8 @@ const education = [
           <span class="medallion__ring" aria-hidden="true"></span>
           <img :src="asset('images/about-photo.jpg')" alt="John Wei 個人照片" width="185" height="186" />
         </div>
+        <p class="profile__cname">魏明崧</p>
         <h2 class="profile__name">John Wei</h2>
-        <p class="profile__role">Game Graphic Designer</p>
       </OrnatePanel>
 
       <!-- 工作經驗 -->
@@ -129,13 +128,6 @@ const education = [
   text-align: center;
   margin-bottom: clamp(1rem, 1.8vw, 1.6rem);
 }
-.about__sub {
-  margin: 0.9rem 0 0;
-  font-size: 0.9rem;
-  letter-spacing: 0.2em;
-  color: var(--c-text-dim);
-}
-
 .about__body {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -187,18 +179,17 @@ const education = [
   margin: 0;
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: 1.6rem;
-  letter-spacing: 0.16em;
+  font-size: 1rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--c-gold-light);
 }
-.profile__role {
-  margin: 0.5rem 0 0;
-  font-family: var(--f-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--c-text-dim);
+.profile__cname {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.4em;
+  margin-right: -0.4em;
+  color: var(--c-text);
 }
 
 /* 學歷列表 */
