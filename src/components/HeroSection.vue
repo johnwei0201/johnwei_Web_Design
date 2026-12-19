@@ -237,7 +237,9 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
     min-height: 560px;
     max-height: 820px;
   }
+  /* 手機／直式平板：主視覺只放在下方約 7 成，騎士的頭才不會被上方標題蓋住 */
   .hero__art {
+    height: 72%;
     right: auto;
     left: 50%;
     transform: translateX(-46%);
