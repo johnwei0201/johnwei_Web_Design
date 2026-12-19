@@ -67,7 +67,13 @@ function onKey(e) {
     <nav class="crumb" aria-label="目前位置">
       <span>Work</span>
       <span class="crumb__sep" aria-hidden="true">›</span>
-      <span class="crumb__cur" aria-current="page">{{ work.title }}</span>
+      <img
+        class="crumb__logo"
+        :class="`crumb__logo--${work.id}`"
+        :src="asset(`images/logos/${work.id}.webp`)"
+        :alt="work.title"
+        aria-current="page"
+      />
     </nav>
 
     <button v-if="total > 1" class="arrow arrow--prev" aria-label="上一張" @click="prev">
@@ -139,10 +145,10 @@ function onKey(e) {
   align-items: center;
   gap: 0.7rem;
   font-family: var(--f-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(217, 183, 126, 0.6);
+  color: rgba(217, 183, 126, 0.7);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   pointer-events: none;
   user-select: none;
@@ -154,15 +160,25 @@ function onKey(e) {
     padding-top: var(--crumb-h);
   }
   .crumb {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
   }
 }
 .crumb__sep {
   color: rgba(217, 183, 126, 0.45);
 }
-.crumb__cur {
-  color: var(--c-gold-light);
-  letter-spacing: 0.12em;
+.crumb__sep {
+  font-size: 1.3em;
+}
+/* 系列 LOGO：取代文字 */
+.crumb__logo {
+  display: block;
+  height: clamp(30px, 2.6vw, 46px);
+  width: auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+}
+/* 天堂R 的 LOGO 是上下三行的方形，需要高一點才看得清楚 */
+.crumb__logo--lineage-r {
+  height: clamp(46px, 4vw, 70px);
 }
 .frame {
   /* 展示列橫跨整個畫面寬，左右可以看到上一張 / 下一張 */
