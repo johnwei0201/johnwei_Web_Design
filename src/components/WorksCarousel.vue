@@ -118,13 +118,13 @@ function onKey(e) {
   margin-top: clamp(1.4rem, 1.9vw, 2.4rem);
 }
 .cta {
-  --cut: clamp(20px, 2vw, 36px);
+  --cut: clamp(16px, 1.4vw, 26px);
   position: relative;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  padding: clamp(1rem, 2.2vw, 2.4rem) clamp(2.9rem, 5.4vw, 6rem);
+  padding: clamp(0.7rem, 0.9vw, 1rem) clamp(2.9rem, 5.4vw, 6rem);
   font-family: var(--f-display);
   font-size: clamp(0.95rem, 1.4vw, 1.5rem);
   letter-spacing: 0.16em;

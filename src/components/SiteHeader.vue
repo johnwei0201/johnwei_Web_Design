@@ -68,7 +68,7 @@ function onNavClick(e, l) {
 
 const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76
 
-// WORK：第一次按捲到作品區，已經在作品區時再按一次回到頂端
+// WORK：捲到選系列這一屏；已在這一屏時，等同按 VIEW PROJECTS（展示區 → 選系列 → 展示區 循環）
 async function viewProjects() {
   menuOpen.value = false
   await toHome()
@@ -78,7 +78,8 @@ async function viewProjects() {
     const header = headerH()
     // 已經停在作品選單 → 回到頂端；在上方或下方的展示區 → 回到作品選單
     const atWorks = Math.abs(works.getBoundingClientRect().top - header) <= 20
-    if (atWorks) window.scrollTo({ top: 0, behavior: 'smooth' })
+    // 已在選系列這一屏：等同按下 VIEW PROJECTS，進入中間那個系列的作品展示
+    if (atWorks) document.querySelector('.works__cta .cta')?.click()
     else works.scrollIntoView({ behavior: 'smooth' })
   })
 }

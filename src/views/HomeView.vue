@@ -69,7 +69,7 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 專案展示區：點上方作品後顯示該專案的所有 banner -->
-    <section id="showcase" class="showcase-section" :style="{ '--peek': peek }" aria-label="作品展示">
+    <section id="showcase" class="showcase-section" :class="{ 'is-dim': peek > 0.15 }" :style="{ '--peek': peek }" aria-label="作品展示">
       <ProjectShowcase v-if="selected" :work="selected" />
     </section>
   </div>
@@ -112,6 +112,10 @@ onBeforeUnmount(() => {
   position: relative;
   padding: clamp(1rem, 3vw, 3rem) 0 clamp(3rem, 6vw, 6rem);
   overflow-x: clip;
+}
+/* 展示區還在下方（被壓暗）時，點了不會有反應 */
+.showcase-section.is-dim > * {
+  pointer-events: none;
 }
 /* 展示區還在下方時的漸層壓暗（--peek：1 = 最暗，0 = 完全顯示） */
 .showcase-section::after {

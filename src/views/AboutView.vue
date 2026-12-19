@@ -9,7 +9,7 @@ const skills = [
   { label: 'UI 設計', items: ['Figma'] },
   { label: '網頁切版', items: ['HTML', 'CSS3 Flex 排版', 'JavaScript'] },
   { label: '響應式設計', items: ['RWD 響應式網頁'] },
-  { label: 'AI 輔助', items: ['ChatGPT', 'Claude'] },
+  { label: 'AI agent', items: ['ChatGPT', 'Claude'] },
 ]
 
 // 工作經驗（由新到舊）
@@ -17,7 +17,7 @@ const experience = [
   {
     title: '網頁設計師',
     company: '一階廣告製作股份有限公司',
-    note: '駐點：遊戲橘子',
+    note: '駐點遊戲橘子',
     role: '網頁設計師',
     location: '台北市內湖區',
     period: '2018/4 – 2026/4',
