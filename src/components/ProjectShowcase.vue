@@ -63,6 +63,13 @@ function onKey(e) {
 
 <template>
   <div class="showcase" :style="{ '--cr': curRatio }" tabindex="0" aria-roledescription="carousel" :aria-label="work.title" @keydown="onKey">
+    <!-- 麵包屑：只顯示目前是哪個系列，不能點 -->
+    <nav class="crumb" aria-label="目前位置">
+      <span>Work</span>
+      <span class="crumb__sep" aria-hidden="true">›</span>
+      <span class="crumb__cur" aria-current="page">{{ work.title }}</span>
+    </nav>
+
     <button v-if="total > 1" class="arrow arrow--prev" aria-label="上一張" @click="prev">
       <img :src="asset('images/arrow-left.webp')" alt="" width="90" height="100" />
     </button>
@@ -121,6 +128,41 @@ function onKey(e) {
   --box-h: clamp(240px, min(100svh - var(--header-h) - 1.5rem, var(--box-w) / var(--cr, 1)), 1100px);
   /* 目前這張圖實際顯示的寬度，箭頭貼著它的左右兩側 */
   --img-w: min(var(--box-w), var(--box-h) * var(--cr, 1));
+}
+.crumb {
+  position: absolute;
+  z-index: 5;
+  top: 0.2rem;
+  /* 對齊畫面左側、跟選單列的 LOGO 同一條線 */
+  left: calc(50% - 50vw + clamp(1.25rem, 4.5vw, 4.75rem));
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--f-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(217, 183, 126, 0.6);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  user-select: none;
+}
+/* 手機：圖片比較窄，麵包屑放在圖片上方，不壓到圖 */
+@media (max-width: 860px) {
+  .showcase {
+    --crumb-h: 2rem;
+    padding-top: var(--crumb-h);
+  }
+  .crumb {
+    font-size: 0.75rem;
+  }
+}
+.crumb__sep {
+  color: rgba(217, 183, 126, 0.45);
+}
+.crumb__cur {
+  color: var(--c-gold-light);
+  letter-spacing: 0.12em;
 }
 .frame {
   /* 展示列橫跨整個畫面寬，左右可以看到上一張 / 下一張 */
@@ -238,7 +280,7 @@ function onKey(e) {
 /* 左右箭頭：放在目前這張與兩側圖片之間的空隙 */
 .arrow {
   position: absolute;
-  top: calc(var(--box-h) / 2);
+  top: calc(var(--crumb-h, 0px) + var(--box-h) / 2);
   z-index: 5;
   width: clamp(40px, 3.4vw, 58px);
   transform: translateY(-50%);
