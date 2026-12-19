@@ -1,11 +1,11 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { works } from '../data/works'
 import { asset } from '../utils'
 
 const AUTOPLAY_MS = 5000
 
-const emit = defineEmits(['select'])
+const emit = defineEmits(['select', 'change'])
 
 const current = ref(0)
 const hovering = ref(false)
@@ -24,6 +24,8 @@ function offsetOf(i) {
 const go = (i) => (current.value = ((i % total.value) + total.value) % total.value)
 const next = () => go(current.value + 1)
 const prev = () => go(current.value - 1)
+// 中間那張換了，就通知外面（下方展示區跟著換成這個系列）
+watch(current, (i) => emit('change', list.value[i]))
 
 function onSlideClick(i) {
   const d = offsetOf(i)

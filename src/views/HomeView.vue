@@ -65,7 +65,7 @@ onBeforeUnmount(() => {
 
     <section id="works" class="works-section">
       <SectionTitle text="Selected Works" />
-      <WorksCarousel @select="onSelect" />
+      <WorksCarousel @select="onSelect" @change="(w) => (selected = w)" />
     </section>
 
     <!-- 專案展示區：點上方作品後顯示該專案的所有 banner -->
