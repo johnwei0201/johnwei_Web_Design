@@ -25,7 +25,8 @@ const SNAP_RANGE = 200 // px：離對齊位置多近才吸附
 let snapTimer = null
 // 離「展示區對齊位置」還差多少（px）。頁面太短捲不到那裡時（例如手機），以捲到底為準
 function showcaseDist() {
-  const el = showcaseEl()
+  // 手機：選系列和作品展示同在「第二屏」，以作品區上緣貼齊選單列為準（不再往下吸到底，蓋住選系列）
+  const el = window.innerWidth <= 860 ? document.getElementById('works') : showcaseEl()
   if (!el) return null
   const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
   const want = el.getBoundingClientRect().top - margin

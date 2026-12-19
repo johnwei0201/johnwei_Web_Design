@@ -79,7 +79,10 @@ async function viewProjects() {
     // 已經停在作品選單 → 回到頂端；在上方或下方的展示區 → 回到作品選單
     const atWorks = Math.abs(works.getBoundingClientRect().top - header) <= 20
     // 已在選系列這一屏：等同按下 VIEW PROJECTS，進入中間那個系列的作品展示
-    if (atWorks) document.querySelector('.works__cta .cta')?.click()
+    // （手機沒有 VIEW PROJECTS，選系列和作品同一屏，已在這裡就不動）
+    if (atWorks) {
+      if (window.innerWidth > 860) document.querySelector('.works__cta .cta')?.click()
+    }
     else works.scrollIntoView({ behavior: 'smooth' })
   })
 }

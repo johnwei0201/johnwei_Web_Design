@@ -73,3 +73,8 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 手機快速連點按鈕時不要放大畫面（兩指縮放仍可用） */
+html {
+  touch-action: manipulation;
+}
