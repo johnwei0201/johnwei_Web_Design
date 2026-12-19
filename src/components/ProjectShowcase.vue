@@ -162,6 +162,8 @@ function backToWorks() {
 @media (max-width: 860px) {
   .showcase {
     --crumb-h: 2rem;
+    /* 手機：展示框幾乎滿版（左右各留 12px），箭頭維持在畫面兩側原位、可以壓在圖上 */
+    --box-w: calc(100vw - 24px);
     padding-top: var(--crumb-h);
   }
   .crumb {
@@ -355,5 +357,14 @@ function backToWorks() {
 }
 .swap-leave-to {
   opacity: 0;
+}
+/* 手機：箭頭固定在畫面左右兩側（放在最後，才能蓋過上面的位置設定） */
+@media (max-width: 860px) {
+  .arrow--prev {
+    left: calc(50% - 50vw + 20px);
+  }
+  .arrow--next {
+    left: calc(50% + 50vw - 20px);
+  }
 }
 </style>

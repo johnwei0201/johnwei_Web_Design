@@ -387,4 +387,10 @@ function onKey(e) {
     width: 36px;
   }
 }
+/* 手機：不顯示 VIEW PROJECTS，下方展示區直接往上接 */
+@media (max-width: 860px) {
+  .works__cta {
+    display: none;
+  }
+}
 </style>
