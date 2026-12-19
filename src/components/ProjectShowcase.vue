@@ -59,13 +59,18 @@ function onKey(e) {
   if (e.key === 'ArrowRight') next()
   else if (e.key === 'ArrowLeft') prev()
 }
+
+// 麵包屑的 WORK：回到上方選系列的輪播
+function backToWorks() {
+  document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })
+}
 </script>
 
 <template>
   <div class="showcase" :style="{ '--cr': curRatio }" tabindex="0" aria-roledescription="carousel" :aria-label="work.title" @keydown="onKey">
-    <!-- 麵包屑：只顯示目前是哪個系列，不能點 -->
+    <!-- 麵包屑：WORK 可以點，回到選系列；系列 LOGO 只顯示 -->
     <nav class="crumb" aria-label="目前位置">
-      <span>Work</span>
+      <button type="button" class="crumb__link" @click="backToWorks">Work</button>
       <span class="crumb__sep" aria-hidden="true">›</span>
       <img
         class="crumb__logo"
@@ -162,6 +167,20 @@ function onKey(e) {
   .crumb {
     font-size: 0.85rem;
   }
+}
+.crumb__link {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  transition: color 0.25s, text-shadow 0.25s;
+}
+.crumb__link:hover,
+.crumb__link:focus-visible {
+  color: var(--c-gold-light);
+  text-shadow: 0 0 10px rgba(243, 210, 150, 0.6);
 }
 .crumb__sep {
   color: rgba(217, 183, 126, 0.45);
