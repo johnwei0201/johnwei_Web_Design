@@ -70,7 +70,7 @@ function onKey(e) {
 
     <div class="info">
       <span class="info__title">{{ work.title }}</span>
-      <span class="info__meta">{{ work.year }}<template v-if="total > 1"> · {{ index + 1 }} / {{ total }}</template></span>
+      <span class="info__meta">{{ [work.year, total > 1 ? `${index + 1} / ${total}` : ''].filter(Boolean).join(' · ') }}</span>
     </div>
 
     <WorkLightbox :work="lightbox" @close="lightbox = null" />
@@ -87,7 +87,7 @@ function onKey(e) {
 }
 
 .showcase {
-  --box-h: clamp(280px, 38vw, 720px);
+  --box-h: clamp(280px, min(38vw, 100svh - var(--header-h) - 7.5rem), 720px);
 }
 .viewport {
   height: var(--box-h);
