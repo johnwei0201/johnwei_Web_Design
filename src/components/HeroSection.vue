@@ -261,4 +261,10 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
     background: linear-gradient(180deg, rgba(8, 7, 18, 0.55), rgba(8, 7, 18, 0.2) 45%, rgba(8, 7, 18, 0.8));
   }
 }
+/* 手機：不需要滑鼠往下捲的提示 */
+@media (max-width: 860px) {
+  .scroll {
+    display: none;
+  }
+}
 </style>

@@ -393,4 +393,10 @@ function onKey(e) {
     display: none;
   }
 }
+/* 手機／觸控：點一下中間那張不要跳出下方的名稱陰影條 */
+@media (max-width: 860px), (hover: none) {
+  .slide__caption {
+    display: none;
+  }
+}
 </style>

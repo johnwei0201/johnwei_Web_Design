@@ -158,4 +158,11 @@ onBeforeUnmount(() => {
   );
   pointer-events: none;
 }
+/* 手機：作品區的壓暗只留在展示區本身，不往上蓋到選系列的輪播 */
+@media (max-width: 860px) {
+  .showcase-section::before,
+  .showcase-section::after {
+    inset: 0;
+  }
+}
 </style>

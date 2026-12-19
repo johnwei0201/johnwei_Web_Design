@@ -161,7 +161,8 @@ function backToWorks() {
 /* 手機：圖片比較窄，麵包屑放在圖片上方，不壓到圖 */
 @media (max-width: 860px) {
   .showcase {
-    --crumb-h: 2rem;
+    /* 麵包屑的高度＋與圖片之間的空隙，避免 LOGO 壓到圖 */
+    --crumb-h: 2.9rem;
     /* 手機：展示框幾乎滿版（左右各留 12px），箭頭維持在畫面兩側原位、可以壓在圖上 */
     --box-w: calc(100vw - 24px);
     padding-top: var(--crumb-h);
