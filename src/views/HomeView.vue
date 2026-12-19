@@ -23,11 +23,18 @@ async function onSelect(work) {
 // 手動捲動停在展示區附近時，自動對齊到「整屏都是作品」的位置
 const SNAP_RANGE = 200 // px：離對齊位置多近才吸附
 let snapTimer = null
-function snapToShowcase() {
+// 離「展示區對齊位置」還差多少（px）。頁面太短捲不到那裡時（例如手機），以捲到底為準
+function showcaseDist() {
   const el = showcaseEl()
-  if (!el) return
+  if (!el) return null
   const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
-  const diff = el.getBoundingClientRect().top - margin
+  const want = el.getBoundingClientRect().top - margin
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+  return Math.min(want, maxScroll - window.scrollY)
+}
+function snapToShowcase() {
+  const diff = showcaseDist()
+  if (diff === null) return
   if (Math.abs(diff) > 2 && Math.abs(diff) < SNAP_RANGE) {
     window.scrollBy({ top: diff, behavior: 'smooth' })
   }
@@ -35,10 +42,8 @@ function snapToShowcase() {
 // 展示區還在畫面下方時壓暗（越往下越暗），捲上來後逐漸變亮
 const peek = ref(1)
 function updatePeek() {
-  const el = showcaseEl()
-  if (!el) return
-  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
-  const dist = el.getBoundingClientRect().top - margin // 0 = 已停在展示區
+  const dist = showcaseDist() // 0 = 已停在展示區
+  if (dist === null) return
   peek.value = Math.min(1, Math.max(0, dist / (window.innerHeight * 0.45)))
 }
 

@@ -40,6 +40,9 @@ const root = ref(null)
 // 選系列的輪播還在畫面主要位置時才自動換（在看下方作品時，不要把系列換掉）
 function inView() {
   const r = root.value?.getBoundingClientRect()
+  // 下方展示區已亮起（正在看作品）時也算「在看作品」，手機上兩者會同時出現在畫面裡
+  const sc = document.getElementById('showcase')
+  if (sc && !sc.classList.contains('is-dim')) return false
   return !!r && r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.25
 }
 function tick() {
