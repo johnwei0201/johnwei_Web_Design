@@ -33,16 +33,63 @@ function onSlideClick(i) {
   else go(i)
 }
 
-// 自動輪播（滑鼠移入或分頁隱藏時暫停）
+// 自動輪播（滑鼠移入、分頁隱藏、或已捲到下方看作品時暫停）
 let timer = null
 const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const root = ref(null)
+// 選系列的輪播還在畫面主要位置時才自動換（在看下方作品時，不要把系列換掉）
+function inView() {
+  const r = root.value?.getBoundingClientRect()
+  return !!r && r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.25
+}
 function tick() {
-  if (!hovering.value && !document.hidden && total.value > 1) next()
+  if (!hovering.value && !document.hidden && total.value > 1 && inView()) next()
 }
 onMounted(() => {
   if (!reduced) timer = setInterval(tick, AUTOPLAY_MS)
 })
 onBeforeUnmount(() => clearInterval(timer))
+
+// 在首頁最上方時，整組輪播縮小到能完整看見；往下捲（或點 WORK）到作品區時恢復原本大小
+const fit = ref(1)
+let fitBase = 1 // 停在最上方時的縮放比例
+let fitRaf = 0
+function measureFit() {
+  const el = root.value
+  if (!el || window.innerWidth <= 860) return (fitBase = 1)
+  const top = el.getBoundingClientRect().top + window.scrollY // 在頁面上的位置（不受縮放影響）
+  const avail = window.innerHeight - top - 14
+  // 只算輪播本身（最上方時不顯示 VIEW PROJECTS，空間留給輪播）
+  const h = el.querySelector('.carousel')?.offsetHeight || el.offsetHeight
+  fitBase = Math.min(1, Math.max(0.55, avail / h))
+}
+function updateFit() {
+  fitRaf = 0
+  const el = root.value
+  if (!el) return
+  const header = document.querySelector('header.header')?.offsetHeight || 0
+  const section = document.getElementById('works')
+  const travel = Math.max(1, (section?.offsetTop || 0) - header) // 捲到作品區要走的距離
+  const p = Math.min(1, Math.max(0, window.scrollY / travel))
+  fit.value = fitBase + (1 - fitBase) * p
+  progress.value = fitBase < 1 ? p : 1
+}
+const progress = ref(1) // 0 = 停在最上方，1 = 已到作品區
+const onFitScroll = () => fitRaf || (fitRaf = requestAnimationFrame(updateFit))
+const onFitResize = () => (measureFit(), updateFit())
+onMounted(() => {
+  onFitResize()
+  window.addEventListener('scroll', onFitScroll, { passive: true })
+  window.addEventListener('resize', onFitResize)
+  // 圖片、字型載入後高度可能改變，再量一次
+  window.addEventListener('load', onFitResize, { once: true })
+  setTimeout(onFitResize, 600)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onFitScroll)
+  window.removeEventListener('resize', onFitResize)
+  cancelAnimationFrame(fitRaf)
+})
 
 // 觸控滑動
 let startX = null
@@ -61,7 +108,7 @@ function onKey(e) {
 </script>
 
 <template>
-  <div class="works">
+  <div ref="root" class="works" :class="{ 'is-compact': progress < 0.5 }" :style="{ '--fit': fit, '--cta': progress }">
     <div
       class="carousel"
       tabindex="0"
@@ -111,13 +158,19 @@ function onKey(e) {
 .works {
   --stage-w: min(1500px, 90vw);
   --slide-w: calc(var(--stage-w) * 0.526);
+  transform: scale(var(--fit, 1));
+  transform-origin: 50% 0;
 }
 
-/* 輪播下方的 VIEW PROJECTS 按鈕 */
+.works.is-compact .works__cta {
+  pointer-events: none;
+}
+/* 輪播下方的 VIEW PROJECTS 按鈕（首頁最上方時隱藏，往下捲時淡入） */
 .works__cta {
+  opacity: var(--cta, 1);
   display: flex;
   justify-content: center;
-  margin-top: clamp(1.4rem, 1.9vw, 2.4rem);
+  margin-top: clamp(0.7rem, 1vw, 1.3rem);
 }
 .cta {
   --cut: clamp(16px, 1.4vw, 26px);

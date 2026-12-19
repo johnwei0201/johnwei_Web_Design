@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
 
 .works-section {
   position: relative;
-  padding: clamp(0.6rem, 1vw, 1.1rem) 0 clamp(1rem, 1.6vw, 1.6rem);
+  padding: clamp(0.6rem, 1vw, 1.1rem) 0 clamp(0.5rem, 0.8vw, 0.9rem);
   scroll-margin-top: var(--header-h);
   overflow-x: clip;
 }
@@ -110,7 +110,7 @@ onBeforeUnmount(() => {
 
 .showcase-section {
   position: relative;
-  padding: clamp(1rem, 3vw, 3rem) 0 clamp(3rem, 6vw, 6rem);
+  padding: clamp(0.6rem, 1.15vw, 1.3rem) 0 clamp(3rem, 6vw, 6rem);
   overflow-x: clip;
 }
 /* 展示區還在下方（被壓暗）時，點了不會有反應 */

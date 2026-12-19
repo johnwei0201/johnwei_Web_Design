@@ -1,14 +1,41 @@
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { asset } from '../utils'
+
+// 往下捲時，背景上移、騎士下移（各最多 8%）→ 產生前後景的層次
+const shift = ref(0)
+let raf = 0
+function onScroll() {
+  cancelAnimationFrame(raf)
+  raf = requestAnimationFrame(() => {
+    // 捲到作品區（主視覺剛好被選單列蓋住）時移到最多
+    const hero = document.querySelector('.hero')
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76
+    const range = Math.max(1, (hero?.offsetHeight || 1) - header)
+    shift.value = Math.min(1, Math.max(0, window.scrollY / range))
+  })
+}
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onBeforeUnmount(() => {
+  cancelAnimationFrame(raf)
+  window.removeEventListener('scroll', onScroll)
+})
 
 const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })
 </script>
 
 <template>
-  <section class="hero">
+  <section class="hero" :style="{ '--shift': shift }">
     <!-- 背景層：天空場景 + 右側主視覺 -->
     <div class="hero__bg" :style="{ backgroundImage: `url(${asset('images/bg-sky-castle.jpg')})` }" aria-hidden="true"></div>
-    <img class="hero__art" :src="asset('images/hero-knight.jpg')" alt="" aria-hidden="true" />
+    <!-- 主視覺分兩層：原圖背景（騎士已補掉）＋ 騎士 -->
+    <div class="hero__art hero__layers" aria-hidden="true">
+      <img class="layer layer--bg" :src="asset('images/hero-layers/bg-noknight.webp')" alt="" />
+      <img class="layer layer--knight" :src="asset('images/hero-layers/knight.webp')" alt="" />
+    </div>
     <div class="hero__shade" aria-hidden="true"></div>
 
     <!-- 左側星盤裝飾 -->
@@ -43,12 +70,11 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
 .hero {
   position: relative;
   /* 高度同時受寬度與視窗高度限制，讓第一屏就能看到完整的作品輪播 */
-  height: clamp(420px, min(28.7vw, 100svh - 390px), 680px);
+  height: clamp(470px, min(31.5vw, 100svh - 340px), 720px);
   overflow: hidden;
   isolation: isolate;
   border-bottom: 1px solid rgba(217, 183, 126, 0.35);
 }
-
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -72,6 +98,31 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent 0%, #000 28%), linear-gradient(180deg, transparent 0%, #000 22%);
   mask-composite: intersect;
+}
+
+/* 分層版：容器跟原圖同比例、同位置 */
+.hero__layers {
+  aspect-ratio: 792 / 410;
+  overflow: hidden;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 背景：往下捲時往上移（不縮放）；圖片下方多延伸 9%，上移時下緣不會露出空白 */
+.layer--bg {
+  height: 109%;
+  object-fit: fill;
+  transform: translateY(calc(var(--shift, 0) * -8% / 1.09));
+  will-change: transform;
+}
+/* 騎士：往下捲時最多下移 8% */
+.layer--knight {
+  transform: translateY(calc(var(--shift, 0) * 8%));
+  will-change: transform;
 }
 
 .hero__shade {
