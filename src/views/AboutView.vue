@@ -7,8 +7,7 @@ import { asset } from '../utils'
 const skills = [
   { label: '視覺設計', items: ['Photoshop', 'Illustrator'] },
   { label: 'UI 設計', items: ['Figma'] },
-  { label: '網頁切版', items: ['HTML', 'CSS3 Flex 排版', 'JavaScript'] },
-  { label: '響應式設計', items: ['RWD 響應式網頁'] },
+  { label: '網頁切版', items: ['HTML', 'CSS3', 'JavaScript', 'RWD'] },
   { label: 'AI agent', items: ['ChatGPT', 'Claude'] },
 ]
 
