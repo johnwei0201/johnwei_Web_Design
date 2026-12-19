@@ -79,7 +79,6 @@ export const works = [
       'images/works/lineage-r/18.webp',
       'images/works/lineage-r/19.webp',
       'images/works/lineage-r/20.webp',
-      'images/works/lineage-r/21.webp',
     ],
   },
   {
