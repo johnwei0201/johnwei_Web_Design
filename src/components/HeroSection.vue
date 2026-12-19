@@ -237,15 +237,19 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
     min-height: 560px;
     max-height: 820px;
   }
-  /* 手機／直式平板：主視覺只放在下方約 7 成，騎士的頭才不會被上方標題蓋住 */
+  /* 手機／直式平板：騎士縮小放在標題下方到 SCROLL 上方之間，頭不會被標題切到 */
   .hero__art {
-    height: 72%;
+    --tag-b: clamp(255px, 240px + 9vw, 310px); /* 標題＋副標下緣 */
+    --art-b: 78px; /* 留給 SCROLL 提示 */
+    /* 圖中騎士頭頂在 15.2% 高度處 → 讓頭頂剛好落在副標下方 16px */
+    height: calc((100% - var(--tag-b) - 16px - var(--art-b)) / 0.848);
+    bottom: var(--art-b);
     right: auto;
     left: 50%;
     transform: translateX(-46%);
-    opacity: 0.8;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
   }
   .hero__content {
     left: 50%;
