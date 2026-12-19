@@ -15,6 +15,8 @@ const showcaseEl = () => document.querySelector('#showcase .showcase')
 // 點上方輪播中間的作品：切換專案並捲到展示區
 async function onSelect(work) {
   selected.value = work
+  // 手機：選系列和作品展示在同一屏，下方已經跟著換了，不用捲動（避免畫面上下跳）
+  if (window.innerWidth <= 860) return
   await nextTick()
   // 對準展示框本身（scroll-margin 讓圖片上緣剛好貼齊選單列下方）
   showcaseEl()?.scrollIntoView({ behavior: 'smooth', block: 'start' })

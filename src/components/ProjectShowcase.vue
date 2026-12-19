@@ -167,7 +167,11 @@ function backToWorks() {
     --box-w: calc(100vw - 24px);
     padding-top: var(--crumb-h);
   }
+  /* 麵包屑佔滿圖片上方那條空間，並上下置中 */
   .crumb {
+    /* 往上 9px：讓它落在「上方系列輪播下緣」和「圖片上緣」的正中間 */
+    top: -9px;
+    height: var(--crumb-h);
     font-size: 0.85rem;
   }
 }
@@ -366,6 +370,15 @@ function backToWorks() {
   }
   .arrow--next {
     left: calc(50% + 50vw - 20px);
+  }
+}
+/* 手機：LOGO 高度限制在麵包屑那條空間內 */
+@media (max-width: 860px) {
+  .crumb__logo {
+    height: 28px;
+  }
+  .crumb__logo--lineage-r {
+    height: 42px;
   }
 }
 </style>
