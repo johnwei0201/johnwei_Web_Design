@@ -8,3 +8,6 @@ Thumbs.db
 
 # 本機工具設定
 .claude/
+
+# Photoshop 原始檔太大（GitHub 單檔上限 100MB）
+*.psd

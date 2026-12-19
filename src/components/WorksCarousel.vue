@@ -86,7 +86,7 @@ function onKey(e) {
             <img :src="asset(w.cover)" :alt="w.title" draggable="false" loading="lazy" />
             <figcaption class="slide__caption">
               <span>{{ w.title }}</span>
-              <small>{{ w.year }}</small>
+              <small v-if="w.year">{{ w.year }}</small>
             </figcaption>
             <span class="slide__frame" aria-hidden="true" :style="{ backgroundImage: `url(${asset('images/frame-gold.webp')})` }"></span>
           </figure>
@@ -132,7 +132,7 @@ function onKey(e) {
   left: 50%;
   top: 50%;
   width: var(--slide-w);
-  aspect-ratio: 778 / 196;
+  aspect-ratio: 1200 / 313;
   margin: 0;
   cursor: pointer;
   transform: translate(-50%, -50%) translateX(calc(var(--d) * 64%)) translateZ(calc(var(--abs) * -320px))

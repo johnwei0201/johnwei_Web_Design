@@ -12,46 +12,31 @@ export const categories = [
   { id: 'event-visual', label: 'Event Visual' },
 ]
 
-// 目前是從設計稿裁切的暫用圖，之後換成正式作品
+// 首頁「Selected Works」輪播的四個專案
+// images 目前只有封面，之後把各專案的 banner 放進 public/images/works/ 再加進來
 export const works = [
   {
-    id: 1,
-    title: 'Lineage M — Key Visual',
-    category: 'game-banner',
-    year: 2025,
-    cover: 'images/works/sample-01.jpg',
-    images: ['images/works/sample-01.jpg', 'images/works/sample-04.jpg', 'images/works/sample-05.jpg'],
+    id: 'lineage-m',
+    title: '天堂M',
+    cover: 'images/works/covers/lineage-m.webp',
+    images: ['images/works/covers/lineage-m.webp'],
   },
   {
-    id: 2,
-    title: 'Dark Knight Campaign',
-    category: 'event-visual',
-    year: 2024,
-    cover: 'images/works/sample-02.jpg',
-    images: ['images/works/sample-02.jpg', 'images/works/sample-04.jpg'],
+    id: 'lineage-r',
+    title: '天堂R',
+    cover: 'images/works/covers/lineage-r.webp',
+    images: ['images/works/covers/lineage-r.webp'],
   },
   {
-    id: 3,
-    title: 'Witch & Cat Festival',
-    category: 'event-visual',
-    year: 2024,
-    cover: 'images/works/sample-03.jpg',
-    images: ['images/works/sample-03.jpg', 'images/works/sample-05.jpg'],
+    id: 'prasia',
+    title: '波拉西亞戰記',
+    cover: 'images/works/covers/prasia.webp',
+    images: ['images/works/covers/prasia.webp'],
   },
   {
-    id: 4,
-    title: 'Castle Siege Banner',
-    category: 'game-banner',
-    year: 2023,
-    cover: 'images/works/sample-04.jpg',
-    images: ['images/works/sample-04.jpg', 'images/works/sample-01.jpg'],
-  },
-  {
-    id: 5,
-    title: 'Sky Realm Landing Page',
-    category: 'web-visual',
-    year: 2023,
-    cover: 'images/works/sample-05.jpg',
-    images: ['images/works/sample-05.jpg', 'images/works/sample-02.jpg', 'images/works/sample-03.jpg'],
+    id: 'other',
+    title: 'Other',
+    cover: 'images/works/covers/other.webp',
+    images: ['images/works/covers/other.webp'],
   },
 ]
