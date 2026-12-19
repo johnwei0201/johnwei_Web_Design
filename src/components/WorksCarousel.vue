@@ -97,6 +97,11 @@ function onKey(e) {
         <img :src="asset('images/arrow-right.webp')" alt="" width="90" height="100" />
       </button>
     </div>
+
+    <!-- 查看目前中間這個系列的所有作品 -->
+    <div class="works__cta">
+      <button class="cta" @click="emit('select', list[current])">View Projects</button>
+    </div>
   </div>
 </template>
 
@@ -105,6 +110,49 @@ function onKey(e) {
   --stage-w: min(1500px, 90vw);
   --slide-w: calc(var(--stage-w) * 0.526);
 }
+
+/* 輪播下方的 VIEW PROJECTS 按鈕 */
+.works__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.4rem, 1.9vw, 2.4rem);
+}
+.cta {
+  --cut: clamp(20px, 2vw, 36px);
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: clamp(1rem, 2.2vw, 2.4rem) clamp(2.9rem, 5.4vw, 6rem);
+  font-family: var(--f-display);
+  font-size: clamp(0.95rem, 1.4vw, 1.5rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  isolation: isolate;
+  transition: color 0.3s;
+}
+.cta::before,
+.cta::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
+}
+.cta::before {
+  inset: 0;
+  background: linear-gradient(90deg, var(--c-gold-dark), var(--c-gold-light), var(--c-gold-dark));
+}
+.cta::after {
+  inset: 1px;
+  background: linear-gradient(180deg, #1c1830, #0e0c1b);
+  transition: background 0.3s;
+}
+.cta:hover::after {
+  background: linear-gradient(180deg, #3a2f45, #1d1726);
+}
+
 
 /* 輪播 */
 .carousel {

@@ -10,17 +10,36 @@ const lightbox = ref(null)
 const images = computed(() => props.work.images?.length ? props.work.images : [props.work.cover])
 const total = computed(() => images.value.length)
 
+// 每張圖的長寬比（載入後記下），用來決定展示區高度與箭頭位置
+const ratios = ref({})
+const curRatio = computed(() => ratios.value[images.value[index.value]] ?? 1)
+
 // 換專案時回到第一張
 watch(() => props.work.id, () => (index.value = 0))
 
 const go = (i) => (index.value = ((i % total.value) + total.value) % total.value)
+
+// 每張相對於目前這張的位置：0 = 中間，-1 / 1 = 左右兩側（循環），其餘隱藏
+function offsetOf(i) {
+  const n = total.value
+  let d = (((i - index.value) % n) + n) % n
+  if (d > n / 2) d -= n
+  return d
+}
+function onSlideClick(i, src) {
+  const d = offsetOf(i)
+  if (d === 0) openLightbox(src)
+  else go(i)
+}
 const next = () => go(index.value + 1)
 const prev = () => go(index.value - 1)
 
 // 記下圖片比例，讓不同尺寸的 banner 都能放到最大、外框貼齊圖片
-function onImgLoad(e) {
+function onImgLoad(e, src) {
   const img = e.target
-  img.style.setProperty('--r', img.naturalWidth / img.naturalHeight)
+  const r = img.naturalWidth / img.naturalHeight
+  img.style.setProperty('--r', r)
+  ratios.value = { ...ratios.value, [src]: r }
 }
 
 function openLightbox(src) {
@@ -43,26 +62,35 @@ function onKey(e) {
 </script>
 
 <template>
-  <div class="showcase" tabindex="0" aria-roledescription="carousel" :aria-label="work.title" @keydown="onKey">
+  <div class="showcase" :style="{ '--cr': curRatio }" tabindex="0" aria-roledescription="carousel" :aria-label="work.title" @keydown="onKey">
     <button v-if="total > 1" class="arrow arrow--prev" aria-label="上一張" @click="prev">
       <img :src="asset('images/arrow-left.webp')" alt="" width="90" height="100" />
     </button>
 
+    <!-- 固定高度的外框：換專案淡出淡入時高度不變，捲動位置才不會跑掉 -->
+    <div class="frame">
     <Transition name="swap" mode="out-in">
       <div :key="work.id" class="viewport" @pointerdown="onPointerDown" @pointerup="onPointerUp" @pointercancel="startX = null">
-        <div class="track" :style="{ transform: `translateX(${-index * 100}%)` }">
-          <figure
-            v-for="(src, i) in images"
-            :key="i + src"
-            class="slide"
-            :aria-hidden="i !== index"
-          >
-            <img :src="asset(src)" :alt="`${work.title}（${i + 1}/${total}）`" draggable="false" loading="lazy"
-              @load="onImgLoad" @click="openLightbox(src)" />
-          </figure>
-        </div>
+        <figure
+          v-for="(src, i) in images"
+          :key="i + src"
+          class="slide"
+          :class="{
+            'is-active': offsetOf(i) === 0,
+            'is-prev': offsetOf(i) === -1,
+            'is-next': offsetOf(i) === 1,
+            'is-far': Math.abs(offsetOf(i)) > 1,
+          }"
+          :style="{ '--d': offsetOf(i) }"
+          :aria-hidden="i !== index"
+          @click="onSlideClick(i, src)"
+        >
+          <img :src="asset(src)" :alt="`${work.title}（${i + 1}/${total}）`" draggable="false"
+            :loading="Math.abs(offsetOf(i)) <= 2 ? 'eager' : 'lazy'" @load="onImgLoad($event, src)" />
+        </figure>
       </div>
     </Transition>
+    </div>
 
     <button v-if="total > 1" class="arrow arrow--next" aria-label="下一張" @click="next">
       <img :src="asset('images/arrow-right.webp')" alt="" width="90" height="100" />
@@ -84,39 +112,107 @@ function onKey(e) {
   width: var(--box-w);
   margin: 0 auto;
   outline: none;
+  /* 捲到展示區時，圖片上緣貼齊選單列下方 */
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
 .showcase {
-  --box-h: clamp(280px, min(38vw, 100svh - var(--header-h) - 7.5rem), 720px);
+  /* 高度：幾乎填滿一個畫面（扣掉選單列），但不超過目前這張圖在寬度內需要的高度 */
+  --box-h: clamp(240px, min(100svh - var(--header-h) - 1.5rem, var(--box-w) / var(--cr, 1)), 1100px);
+  /* 目前這張圖實際顯示的寬度，箭頭貼著它的左右兩側 */
+  --img-w: min(var(--box-w), var(--box-h) * var(--cr, 1));
+}
+.frame {
+  /* 展示列橫跨整個畫面寬，左右可以看到上一張 / 下一張 */
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: var(--box-h);
+  transition: height 0.5s var(--ease);
+}
+/* 畫面左右邊緣再壓一層漸暗，視線集中在中間 */
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 3, 10, 0.95) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(4, 3, 10, 0.95) 100%
+  );
 }
 .viewport {
-  height: var(--box-h);
-  overflow: hidden;
+  position: relative;
+  height: 100%;
   touch-action: pan-y;
   user-select: none;
 }
-.track {
-  display: flex;
-  height: 100%;
-  transition: transform 0.75s cubic-bezier(0.33, 0.9, 0.3, 1);
-}
 .slide {
-  flex: 0 0 100%;
-  height: 100%;
+  /* 中間這張與兩側圖片之間的空隙（要放得下箭頭） */
+  --gap: clamp(60px, 3.6vw, 72px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--img-w);
+  height: var(--box-h);
   margin: 0;
   display: grid;
   place-items: center;
+  transform: translate(-50%, -50%) translateX(calc(var(--d) * (var(--img-w) * 0.95 + var(--gap)))) scale(0.9);
+  /* 翻頁速度 */
+  transition:
+    transform 0.3s cubic-bezier(0.33, 0.9, 0.3, 1),
+    opacity 0.3s cubic-bezier(0.33, 0.9, 0.3, 1);
+  cursor: pointer;
+}
+.slide.is-active {
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  cursor: zoom-in;
+}
+/* 太遠的不顯示，也不做位移動畫（避免循環時從畫面另一端飛過來） */
+.slide.is-far {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+/* 兩側的圖：壓黑漸層，越靠外越暗 */
+.slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.slide.is-prev::after,
+.slide.is-next::after {
+  opacity: 1;
+}
+.slide.is-prev::after {
+  background: linear-gradient(90deg, rgba(4, 3, 10, 0.92) 0%, rgba(4, 3, 10, 0.6) 100%);
+}
+.slide.is-next::after {
+  background: linear-gradient(270deg, rgba(4, 3, 10, 0.92) 0%, rgba(4, 3, 10, 0.6) 100%);
 }
 /* banner 尺寸不一，等比縮放到展示區內 */
 .slide img {
-  width: min(100%, calc(var(--box-h) * var(--r, 4)));
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
-  cursor: zoom-in;
   border: 1px solid rgba(217, 183, 126, 0.55);
   box-shadow:
     0 0 0 4px rgba(10, 8, 20, 0.6),
     0 0 0 5px rgba(217, 183, 126, 0.25),
     0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.slide:not(.is-active) img {
+  border-color: rgba(217, 183, 126, 0.2);
 }
 
 .info {
@@ -139,14 +235,14 @@ function onKey(e) {
   color: var(--c-text-dim);
 }
 
-/* 左右箭頭：在展示區外側 */
+/* 左右箭頭：放在目前這張與兩側圖片之間的空隙 */
 .arrow {
   position: absolute;
   top: calc(var(--box-h) / 2);
   z-index: 5;
   width: clamp(40px, 3.4vw, 58px);
   transform: translateY(-50%);
-  transition: transform 0.3s var(--ease), filter 0.3s;
+  transition: transform 0.3s var(--ease), filter 0.3s, left 0.5s var(--ease);
 }
 .arrow img {
   width: 100%;
@@ -157,16 +253,18 @@ function onKey(e) {
   filter: brightness(1.2) drop-shadow(0 0 10px rgba(243, 200, 130, 0.6));
 }
 .arrow--prev {
-  right: calc(100% + clamp(8px, 1.4vw, 28px));
+  left: calc(50% - var(--img-w) / 2 - clamp(60px, 3.6vw, 72px) / 2);
+  transform: translate(-50%, -50%);
 }
 .arrow--next {
-  left: calc(100% + clamp(8px, 1.4vw, 28px));
+  left: calc(50% + var(--img-w) / 2 + clamp(60px, 3.6vw, 72px) / 2);
+  transform: translate(-50%, -50%);
 }
 .arrow--prev:hover {
-  transform: translate(-3px, -50%);
+  transform: translate(calc(-50% - 3px), -50%);
 }
 .arrow--next:hover {
-  transform: translate(3px, -50%);
+  transform: translate(calc(-50% + 3px), -50%);
 }
 
 /* 換專案時的淡入 */

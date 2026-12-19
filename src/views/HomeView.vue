@@ -1,7 +1,7 @@
 <script setup>
 import HeroSection from '../components/HeroSection.vue'
 import SectionTitle from '../components/SectionTitle.vue'
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import WorksCarousel from '../components/WorksCarousel.vue'
 import ProjectShowcase from '../components/ProjectShowcase.vue'
 import { works } from '../data/works'
@@ -10,12 +10,53 @@ import { asset } from '../utils'
 // 下方展示區目前顯示的專案（預設第一個）
 const selected = ref(works[0])
 
+const showcaseEl = () => document.querySelector('#showcase .showcase')
+
 // 點上方輪播中間的作品：切換專案並捲到展示區
 async function onSelect(work) {
   selected.value = work
   await nextTick()
-  document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' })
+  // 對準展示框本身（scroll-margin 讓圖片上緣剛好貼齊選單列下方）
+  showcaseEl()?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+
+// 手動捲動停在展示區附近時，自動對齊到「整屏都是作品」的位置
+const SNAP_RANGE = 200 // px：離對齊位置多近才吸附
+let snapTimer = null
+function snapToShowcase() {
+  const el = showcaseEl()
+  if (!el) return
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+  const diff = el.getBoundingClientRect().top - margin
+  if (Math.abs(diff) > 2 && Math.abs(diff) < SNAP_RANGE) {
+    window.scrollBy({ top: diff, behavior: 'smooth' })
+  }
+}
+// 展示區還在畫面下方時壓暗（越往下越暗），捲上來後逐漸變亮
+const peek = ref(1)
+function updatePeek() {
+  const el = showcaseEl()
+  if (!el) return
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+  const dist = el.getBoundingClientRect().top - margin // 0 = 已停在展示區
+  peek.value = Math.min(1, Math.max(0, dist / (window.innerHeight * 0.45)))
+}
+
+function onScroll() {
+  updatePeek()
+  clearTimeout(snapTimer)
+  snapTimer = setTimeout(snapToShowcase, 160)
+}
+onMounted(() => {
+  updatePeek()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', updatePeek)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', updatePeek)
+  clearTimeout(snapTimer)
+})
 </script>
 
 <template>
@@ -28,7 +69,7 @@ async function onSelect(work) {
     </section>
 
     <!-- 專案展示區：點上方作品後顯示該專案的所有 banner -->
-    <section id="showcase" class="showcase-section" aria-label="作品展示">
+    <section id="showcase" class="showcase-section" :style="{ '--peek': peek }" aria-label="作品展示">
       <ProjectShowcase v-if="selected" :work="selected" />
     </section>
   </div>
@@ -53,7 +94,7 @@ async function onSelect(work) {
 
 .works-section {
   position: relative;
-  padding: clamp(0.6rem, 1vw, 1.1rem) 0 clamp(3rem, 5vw, 5rem);
+  padding: clamp(0.6rem, 1vw, 1.1rem) 0 clamp(1rem, 1.6vw, 1.6rem);
   scroll-margin-top: var(--header-h);
   overflow-x: clip;
 }
@@ -68,9 +109,44 @@ async function onSelect(work) {
 }
 
 .showcase-section {
-  /* 捲動停下時，展示區上方留出導覽列高度 */
-  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  position: relative;
   padding: clamp(1rem, 3vw, 3rem) 0 clamp(3rem, 6vw, 6rem);
   overflow-x: clip;
+}
+/* 展示區還在下方時的漸層壓暗（--peek：1 = 最暗，0 = 完全顯示） */
+.showcase-section::after {
+  content: '';
+  position: absolute;
+  /* 從區塊上方一點點開始，完全透明，再慢慢變暗：不會有明顯分界 */
+  inset: -10vh 0 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: var(--peek, 0);
+  background: linear-gradient(
+    180deg,
+    rgba(4, 3, 10, 0) 0,
+    rgba(4, 3, 10, 0.25) 18vh,
+    rgba(4, 3, 10, 0.6) 34vh,
+    rgba(4, 3, 10, 0.9) 52vh,
+    rgba(4, 3, 10, 0.96) 70vh,
+    rgba(4, 3, 10, 0.96) 100%
+  );
+}
+/* 展示區背景壓暗，讓作品更突出（上下邊緣漸層過渡） */
+.showcase-section::before {
+  content: '';
+  position: absolute;
+  inset: -10vh 0 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    rgba(4, 3, 10, 0.3) 12vh,
+    rgba(4, 3, 10, 0.6) 24vh,
+    rgba(4, 3, 10, 0.78) 36vh,
+    rgba(4, 3, 10, 0.78) calc(100% - 12vh),
+    transparent 100%
+  );
+  pointer-events: none;
 }
 </style>

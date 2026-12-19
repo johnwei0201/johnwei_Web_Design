@@ -42,7 +42,6 @@ async function submit() {
     <div class="contact__body">
       <!-- 聯絡方式 -->
       <OrnatePanel as="aside" class="info" title="Get in Touch">
-        <p class="info__lead">歡迎洽談遊戲視覺、活動 banner 與網頁設計合作。</p>
 
         <ul class="info__list">
           <li v-for="c in contacts" :key="c.type" class="info__item">
@@ -133,20 +132,15 @@ async function submit() {
   display: flex;
   flex-direction: column;
 }
-.info__lead {
-  margin: 0 0 1.8rem;
-  line-height: 1.8;
-  color: var(--c-text-dim);
-}
 .info__list {
   flex: 1;
   list-style: none;
   margin: 0;
-  padding: clamp(0.4rem, 1vw, 1rem) 0 0;
+  padding: clamp(2.6rem, 4vw, 4.2rem) 0 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: clamp(1.4rem, 2.2vw, 2.4rem);
+  gap: clamp(2.2rem, 3.6vw, 3.8rem);
 }
 .info__item {
   display: flex;

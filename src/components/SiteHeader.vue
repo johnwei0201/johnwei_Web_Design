@@ -1,12 +1,13 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { asset } from '../utils'
 
 const links = [
-  { to: '/', label: 'Work' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { id: 'home', to: '/', label: 'Home' },
+  { id: 'work', to: '/', label: 'Work' },
+  { id: 'about', to: '/about', label: 'About' },
+  { id: 'contact', to: '/contact', label: 'Contact' },
 ]
 
 const router = useRouter()
@@ -14,22 +15,69 @@ const route = useRoute()
 const scrolled = ref(false)
 const menuOpen = ref(false)
 
-const onScroll = () => (scrolled.value = window.scrollY > 40)
+// 在首頁時：作品區捲到畫面上半部就亮 WORK，否則亮 HOME
+const inWorks = ref(false)
+function updateSection() {
+  const works = document.getElementById('works')
+  inWorks.value = route.path === '/' && !!works && works.getBoundingClientRect().top <= window.innerHeight * 0.5
+}
+const onScroll = () => {
+  scrolled.value = window.scrollY > 40
+  updateSection()
+}
+watch(() => route.path, () => nextTick(updateSection))
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
 })
 onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
-// VIEW PROJECTS：第一次按捲到作品區，已經在作品區時再按一次回到頂端
+function isActive(l) {
+  if (l.id === 'home') return route.path === '/' && !inWorks.value
+  if (l.id === 'work') return route.path === '/' && inWorks.value
+  return route.path === l.to
+}
+
+// 從其他頁回到首頁，等畫面更新後再開始捲動
+async function toHome() {
+  if (route.path === '/') return
+  await router.push('/')
+  await nextTick()
+  await new Promise((r) => requestAnimationFrame(r))
+}
+
+// HOME：回到首頁最上方（主視覺 + 作品選單這一屏）
+async function goHome() {
+  menuOpen.value = false
+  await toHome()
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// WORK / HOME 都在首頁內捲動，所以不用一般的換頁連結
+function onNavClick(e, l) {
+  if (l.id === 'home') {
+    e.preventDefault()
+    goHome()
+  } else if (l.id === 'work') {
+    e.preventDefault()
+    viewProjects() // 與右上角 VIEW PROJECTS 相同
+  } else {
+    menuOpen.value = false
+  }
+}
+
+const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76
+
+// WORK：第一次按捲到作品區，已經在作品區時再按一次回到頂端
 async function viewProjects() {
   menuOpen.value = false
-  if (route.path !== '/') await router.push('/')
+  await toHome()
   requestAnimationFrame(() => {
     const works = document.getElementById('works')
     if (!works) return
-    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76
-    const atWorks = works.getBoundingClientRect().top <= header + 20
+    const header = headerH()
+    // 已經停在作品選單 → 回到頂端；在上方或下方的展示區 → 回到作品選單
+    const atWorks = Math.abs(works.getBoundingClientRect().top - header) <= 20
     if (atWorks) window.scrollTo({ top: 0, behavior: 'smooth' })
     else works.scrollIntoView({ behavior: 'smooth' })
   })
@@ -48,15 +96,18 @@ async function viewProjects() {
     </RouterLink>
 
     <nav class="nav" aria-label="主選單">
-      <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav__link" @click="menuOpen = false">
+      <a
+        v-for="l in links"
+        :key="l.id"
+        :href="`#${l.to}`"
+        class="nav__link"
+        :class="{ 'is-active': isActive(l) }"
+        :aria-current="isActive(l) ? 'page' : undefined"
+        @click="onNavClick($event, l)"
+      >
         {{ l.label }}
-      </RouterLink>
+      </a>
     </nav>
-
-    <button class="cta" @click="viewProjects">
-      <span>View Projects</span>
-      <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 0 7.4 4.6 12 6 7.4 7.4 6 12 4.6 7.4 0 6 4.6 4.6Z" fill="currentColor" /></svg>
-    </button>
 
     <button class="burger" :aria-expanded="menuOpen" aria-label="開啟選單" @click="menuOpen = !menuOpen">
       <span></span><span></span><span></span>
@@ -127,6 +178,14 @@ async function viewProjects() {
   justify-content: center;
   gap: clamp(1.5rem, 3.8vw, 4rem);
 }
+/* 桌機：選單固定在畫面正中間 */
+@media (min-width: 861px) {
+  .nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
 .nav__link {
   position: relative;
   font-family: var(--f-display);
@@ -140,7 +199,7 @@ async function viewProjects() {
 .nav__link:hover {
   color: var(--c-text);
 }
-.nav__link.router-link-exact-active {
+.nav__link.is-active {
   color: #fff;
   font-weight: 600;
 }
@@ -168,54 +227,15 @@ async function viewProjects() {
   box-shadow: 0 0 10px 2px rgba(243, 210, 150, 0.7);
   transform: translateX(-50%) rotate(45deg);
 }
-.nav__link.router-link-exact-active::before {
+.nav__link.is-active::before {
   opacity: 1;
   transform: translateX(-50%) scaleX(1);
 }
-.nav__link.router-link-exact-active::after {
+.nav__link.is-active::after {
   opacity: 1;
 }
 
 /* CTA：拉長六角形外框 */
-.cta {
-  --cut: 16px;
-  position: relative;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.75rem 1.9rem;
-  font-family: var(--f-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--c-gold-light);
-  isolation: isolate;
-  transition: color 0.3s;
-}
-.cta::before,
-.cta::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
-}
-.cta::before {
-  inset: 0;
-  background: linear-gradient(90deg, var(--c-gold-dark), var(--c-gold-light), var(--c-gold-dark));
-}
-.cta::after {
-  inset: 1px;
-  background: linear-gradient(180deg, #1c1830, #0e0c1b);
-  transition: background 0.3s;
-}
-.cta:hover::after {
-  background: linear-gradient(180deg, #3a2f45, #1d1726);
-}
-.cta svg {
-  filter: drop-shadow(0 0 4px rgba(243, 210, 150, 0.8));
-}
-
 /* Mobile */
 .burger {
   display: none;
@@ -231,11 +251,6 @@ async function viewProjects() {
   transition: transform 0.3s, opacity 0.3s;
 }
 
-@media (max-width: 1080px) {
-  .cta {
-    display: none;
-  }
-}
 @media (max-width: 860px) {
   .burger {
     display: flex;
