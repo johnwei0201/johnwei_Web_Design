@@ -23,6 +23,13 @@ EXTS = ('.jpg', '.jpeg', '.png', '.webp')
 DATA = 'src/data/works.js'
 
 
+# 指定播放順序（填檔名裡的編號）；沒列到的照編號排在後面
+ORDER = {
+    # 波拉西亞：內容是正方形的先播，再播橫式的
+    'prasia': [12, 13, 14, 15, 16, 17, 18, 19, 8, 9, 10, 11, 20, 21, 22, 23, 24, 25, 26],
+}
+
+
 def num(name):
     m = re.findall(r'(\d+)', name)
     return int(m[-1]) if m else 0
@@ -33,6 +40,10 @@ def build(sid, folder):
     shutil.rmtree(out_dir, ignore_errors=True)   # 清掉舊檔，避免刪除的圖殘留
     os.makedirs(out_dir)
     files = sorted((f for f in os.listdir(folder) if f.lower().endswith(EXTS)), key=lambda f: (num(f), f))
+    order = ORDER.get(sid)
+    if order:
+        rank = {n: i for i, n in enumerate(order)}
+        files.sort(key=lambda f: (rank.get(num(f), len(order)), num(f)))
     paths = []
     for i, f in enumerate(files, 1):
         im = Image.open(os.path.join(folder, f)).convert('RGB')
