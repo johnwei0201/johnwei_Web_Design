@@ -36,6 +36,7 @@ function showcaseDist() {
   return Math.min(want, maxScroll - window.scrollY)
 }
 function snapToShowcase() {
+  if (jumping) return
   const diff = showcaseDist()
   if (diff === null) return
   if (Math.abs(diff) > 2 && Math.abs(diff) < SNAP_RANGE) {
@@ -50,6 +51,58 @@ function updatePeek() {
   peek.value = Math.min(1, Math.max(0, dist / (window.innerHeight * 0.45)))
 }
 
+// 手機首頁：在第一屏時，點任一處或往下滑一點點，就快速捲到第二屏（選系列＋作品展示）
+// 不用瀏覽器內建的 smooth（太慢、手指一碰就會中斷），改用自己的動畫
+const JUMP_MS = 400
+let jumping = false
+const isMobile = () => window.innerWidth <= 860
+const onFirstScreen = () => {
+  const d = showcaseDist()
+  return d !== null && d > 2
+}
+function jumpToWorks() {
+  const d = showcaseDist()
+  if (jumping || d === null || d <= 2) return
+  jumping = true
+  // 動畫期間關掉全站的 smooth 捲動，每一格都直接定位
+  const html = document.documentElement
+  html.style.scrollBehavior = 'auto'
+  const from = window.scrollY
+  const t0 = performance.now()
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / JUMP_MS)
+    const ease = 1 - Math.pow(1 - p, 3)
+    window.scrollTo(0, from + d * ease)
+    if (p < 1) requestAnimationFrame(step)
+    else {
+      html.style.scrollBehavior = ''
+      jumping = false
+      updatePeek()
+    }
+  }
+  requestAnimationFrame(step)
+}
+let touchY = null
+function onTouchStart(e) {
+  touchY = isMobile() && onFirstScreen() ? e.touches[0].clientY : null
+}
+function onTouchMove(e) {
+  if (jumping) {
+    e.preventDefault() // 動畫中不讓手指拖動頁面，避免互相拉扯
+    return
+  }
+  if (touchY === null) return
+  // 手指往上推（頁面往下捲）超過 8px → 接手，直接捲到第二屏
+  if (touchY - e.touches[0].clientY > 8) {
+    e.preventDefault()
+    touchY = null
+    jumpToWorks()
+  }
+}
+function onHeroClick() {
+  if (isMobile()) jumpToWorks()
+}
+
 function onScroll() {
   updatePeek()
   clearTimeout(snapTimer)
@@ -59,17 +112,21 @@ onMounted(() => {
   updatePeek()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', updatePeek)
+  window.addEventListener('touchstart', onTouchStart, { passive: true })
+  window.addEventListener('touchmove', onTouchMove, { passive: false })
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', updatePeek)
+  window.removeEventListener('touchstart', onTouchStart)
+  window.removeEventListener('touchmove', onTouchMove)
   clearTimeout(snapTimer)
 })
 </script>
 
 <template>
   <div class="home" :style="{ '--sky': `url(${asset('images/bg-sky-castle.jpg')})` }">
-    <HeroSection />
+    <HeroSection @click="onHeroClick" />
 
     <section id="works" class="works-section">
       <!-- 標題顯示目前輪播中間的系列名稱（照原樣，不轉大寫） -->
