@@ -51,8 +51,6 @@ export const works = [
       'images/works/lineage-m/27.webp',
       'images/works/lineage-m/28.webp',
       'images/works/lineage-m/29.webp',
-      'images/works/lineage-m/30.webp',
-      'images/works/lineage-m/31.webp',
     ],
   },
   {
@@ -80,7 +78,6 @@ export const works = [
       'images/works/lineage-r/17.webp',
       'images/works/lineage-r/18.webp',
       'images/works/lineage-r/19.webp',
-      'images/works/lineage-r/20.webp',
     ],
   },
   {
