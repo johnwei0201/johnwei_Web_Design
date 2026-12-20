@@ -5,7 +5,8 @@ import { asset } from '../utils'
 
 const links = [
   { id: 'home', to: '/', label: 'Home' },
-  { id: 'work', to: '/', label: 'Work' },
+  { id: 'work', to: '/', label: 'Banner' },
+  { id: 'webdesign', to: '/web-design', label: 'Web Design' },
   { id: 'about', to: '/about', label: 'About' },
   { id: 'contact', to: '/contact', label: 'Contact' },
 ]
@@ -68,7 +69,7 @@ function onNavClick(e, l) {
 
 const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76
 
-// WORK：捲到選系列這一屏；已在這一屏時，等同按 VIEW PROJECTS（展示區 → 選系列 → 展示區 循環）
+// BANNER：捲到選系列這一屏；已在這一屏時，等同點選中間那個系列（展示區 → 選系列 → 展示區 循環）
 async function viewProjects() {
   menuOpen.value = false
   await toHome()
@@ -81,7 +82,8 @@ async function viewProjects() {
     // 已在選系列這一屏：等同按下 VIEW PROJECTS，進入中間那個系列的作品展示
     // （手機沒有 VIEW PROJECTS，選系列和作品同一屏，已在這裡就不動）
     if (atWorks) {
-      if (window.innerWidth > 860) document.querySelector('.works__cta .cta')?.click()
+      // 等同點選中間那張（進入這個系列的作品展示）
+      if (window.innerWidth > 860) document.querySelector('.carousel .slide.is-active')?.click()
     }
     else works.scrollIntoView({ behavior: 'smooth' })
   })
@@ -292,6 +294,18 @@ async function viewProjects() {
   }
   .brand__logo {
     width: 44px;
+  }
+}
+/* 中等寬度（平板橫放、小筆電）：選單置中會壓到左邊的 LOGO，改成靠右排 */
+/* 選單文字不換行（WEB DESIGN 要在同一行） */
+.nav__link {
+  white-space: nowrap;
+}
+@media (min-width: 861px) and (max-width: 1279px) {
+  .nav {
+    position: static;
+    transform: none;
+    margin-left: auto;
   }
 }
 </style>

@@ -14,3 +14,6 @@ Thumbs.db
 
 # 各系列 banner 原圖（網站只用 public/images/works 內壓縮後的版本）
 banner_*/
+
+# 網頁設計原圖（網站只用 public/images/webdesign 內壓縮後的版本）
+web_design/

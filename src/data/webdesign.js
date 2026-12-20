@@ -1,0 +1,23 @@
+// 由 scripts/build_webdesign.py 產生，請勿手動修改
+export const webdesign = [
+  { src: 'images/webdesign/01.webp', w: 768, h: 1264, title: '綠洲改版_首頁' },
+  { src: 'images/webdesign/02.webp', w: 768, h: 1264, title: '綠洲改版_MENU_M' },
+  { src: 'images/webdesign/03.webp', w: 768, h: 1264, title: '綠洲改版_特別的禮物' },
+  { src: 'images/webdesign/04.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-01' },
+  { src: 'images/webdesign/05.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-02' },
+  { src: 'images/webdesign/06.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-03' },
+  { src: 'images/webdesign/07.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-04' },
+  { src: 'images/webdesign/08.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-05' },
+  { src: 'images/webdesign/09.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-06' },
+  { src: 'images/webdesign/10.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-07' },
+  { src: 'images/webdesign/11.webp', w: 768, h: 1264, title: '綠洲改版_世界副本-01' },
+  { src: 'images/webdesign/12.webp', w: 768, h: 1264, title: '綠洲改版_世界副本-02' },
+  { src: 'images/webdesign/13.webp', w: 768, h: 1264, title: '綠洲改版__世界副本-03' },
+  { src: 'images/webdesign/14.webp', w: 750, h: 1065, title: '綠洲預先登錄頁_1' },
+  { src: 'images/webdesign/15.webp', w: 750, h: 3060, title: '綠洲預先登錄頁_2' },
+  { src: 'images/webdesign/16.webp', w: 750, h: 3978, title: '綠洲預先登錄頁_3' },
+  { src: 'images/webdesign/17.webp', w: 768, h: 4100, title: '預登網頁_M' },
+  { src: 'images/webdesign/18.webp', w: 768, h: 6643, title: '亞特蘭提斯介紹頁' },
+  { src: 'images/webdesign/19.webp', w: 768, h: 3898, title: '特別禮物介紹頁' },
+  { src: 'images/webdesign/20.webp', w: 768, h: 8202, title: '職業優化介紹頁' },
+]

@@ -68,9 +68,9 @@ function backToWorks() {
 
 <template>
   <div class="showcase" :style="{ '--cr': curRatio }" tabindex="0" aria-roledescription="carousel" :aria-label="work.title" @keydown="onKey">
-    <!-- 麵包屑：WORK 可以點，回到選系列；系列名稱只顯示 -->
+    <!-- 麵包屑：BANNER 可以點，回到選系列；系列名稱只顯示 -->
     <nav class="crumb" aria-label="目前位置">
-      <button type="button" class="crumb__link" @click="backToWorks">Work</button>
+      <button type="button" class="crumb__link" @click="backToWorks">Banner</button>
       <span class="crumb__sep" aria-hidden="true">›</span>
       <span class="crumb__name" aria-current="page">{{ work.button || work.title }}</span>
     </nav>

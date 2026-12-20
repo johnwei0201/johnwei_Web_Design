@@ -72,7 +72,8 @@ onBeforeUnmount(() => {
     <HeroSection />
 
     <section id="works" class="works-section">
-      <SectionTitle text="Selected Works" />
+      <!-- 標題顯示目前輪播中間的系列名稱（照原樣，不轉大寫） -->
+      <SectionTitle :text="selected.button || selected.title" style="text-transform: none; font-size: clamp(1.2rem, 1.75vw, 1.95rem)" />
       <WorksCarousel @select="onSelect" @change="(w) => (selected = w)" />
     </section>
 

@@ -62,7 +62,7 @@ function measureFit() {
   if (!el || window.innerWidth <= 860) return (fitBase = 1)
   const top = el.getBoundingClientRect().top + window.scrollY // 在頁面上的位置（不受縮放影響）
   const avail = window.innerHeight - top - 14
-  // 只算輪播本身（最上方時不顯示 VIEW PROJECTS，空間留給輪播）
+  // 只算輪播本身
   const h = el.querySelector('.carousel')?.offsetHeight || el.offsetHeight
   fitBase = Math.min(1, Math.max(0.55, avail / h))
 }
@@ -75,9 +75,7 @@ function updateFit() {
   const travel = Math.max(1, (section?.offsetTop || 0) - header) // 捲到作品區要走的距離
   const p = Math.min(1, Math.max(0, window.scrollY / travel))
   fit.value = fitBase + (1 - fitBase) * p
-  progress.value = fitBase < 1 ? p : 1
 }
-const progress = ref(1) // 0 = 停在最上方，1 = 已到作品區
 const onFitScroll = () => fitRaf || (fitRaf = requestAnimationFrame(updateFit))
 const onFitResize = () => (measureFit(), updateFit())
 onMounted(() => {
@@ -111,7 +109,7 @@ function onKey(e) {
 </script>
 
 <template>
-  <div ref="root" class="works" :class="{ 'is-compact': progress < 0.5 }" :style="{ '--fit': fit, '--cta': progress }">
+  <div ref="root" class="works" :style="{ '--fit': fit }">
     <div
       class="carousel"
       tabindex="0"
@@ -150,10 +148,6 @@ function onKey(e) {
       </button>
     </div>
 
-    <!-- 查看目前中間這個系列的所有作品 -->
-    <div class="works__cta">
-      <button class="cta" @click="emit('select', list[current])">{{ list[current].button || list[current].title }}</button>
-    </div>
   </div>
 </template>
 
@@ -164,53 +158,6 @@ function onKey(e) {
   transform: scale(var(--fit, 1));
   transform-origin: 50% 0;
 }
-
-.works.is-compact .works__cta {
-  pointer-events: none;
-}
-/* 輪播下方的 VIEW PROJECTS 按鈕（首頁最上方時隱藏，往下捲時淡入） */
-.works__cta {
-  opacity: var(--cta, 1);
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(0.7rem, 1vw, 1.3rem);
-}
-.cta {
-  --cut: clamp(16px, 1.4vw, 26px);
-  position: relative;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: clamp(0.7rem, 0.9vw, 1rem) clamp(2.9rem, 5.4vw, 6rem);
-  font-family: var(--f-display);
-  font-size: clamp(0.95rem, 1.4vw, 1.5rem);
-  letter-spacing: 0.16em;
-  text-transform: none; /* 顯示系列名稱，照原樣（例如「其他banner」不轉大寫） */
-  color: var(--c-gold-light);
-  isolation: isolate;
-  transition: color 0.3s;
-}
-.cta::before,
-.cta::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%);
-}
-.cta::before {
-  inset: 0;
-  background: linear-gradient(90deg, var(--c-gold-dark), var(--c-gold-light), var(--c-gold-dark));
-}
-.cta::after {
-  inset: 1px;
-  background: linear-gradient(180deg, #1c1830, #0e0c1b);
-  transition: background 0.3s;
-}
-.cta:hover::after {
-  background: linear-gradient(180deg, #3a2f45, #1d1726);
-}
-
 
 /* 輪播 */
 .carousel {
@@ -385,12 +332,6 @@ function onKey(e) {
   }
   .arrow {
     width: 36px;
-  }
-}
-/* 手機：不顯示 VIEW PROJECTS，下方展示區直接往上接 */
-@media (max-width: 860px) {
-  .works__cta {
-    display: none;
   }
 }
 /* 手機／觸控：點一下中間那張不要跳出下方的名稱陰影條 */
