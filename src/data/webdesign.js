@@ -1,8 +1,8 @@
 // 由 scripts/build_webdesign.py 產生，請勿手動修改
 export const webdesign = [
-  { src: 'images/webdesign/01.webp', w: 768, h: 1264, title: '綠洲改版_首頁' },
-  { src: 'images/webdesign/02.webp', w: 768, h: 1264, title: '綠洲改版_MENU_M' },
-  { src: 'images/webdesign/03.webp', w: 768, h: 1264, title: '綠洲改版_特別的禮物' },
+  { src: 'images/webdesign/01.webp', w: 768, h: 1264, title: '綠洲改版_特別的禮物' },
+  { src: 'images/webdesign/02.webp', w: 768, h: 1264, title: '綠洲改版_首頁' },
+  { src: 'images/webdesign/03.webp', w: 768, h: 1264, title: '綠洲改版_MENU_M' },
   { src: 'images/webdesign/04.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-01' },
   { src: 'images/webdesign/05.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-02' },
   { src: 'images/webdesign/06.webp', w: 768, h: 1264, title: '綠洲改版_改版介紹-03' },
