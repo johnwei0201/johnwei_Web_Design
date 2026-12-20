@@ -58,7 +58,7 @@ function onKey(e) {
   <section class="webdesign" :style="{ '--sky': `url(${asset('images/bg-sky-castle.jpg')})` }">
     <header class="webdesign__head">
       <!-- 標題顯示目前這張的檔名（照原樣，不轉大寫） -->
-      <SectionTitle :text="list[index].title" style="text-transform: none; font-size: clamp(1.2rem, 1.75vw, 1.95rem)" />
+      <SectionTitle :text="list[index].title" style="text-transform: none; font-size: clamp(1rem, 1.3vw, 1.45rem); letter-spacing: 0.2em" />
     </header>
 
     <div class="wd" tabindex="0" aria-roledescription="carousel" aria-label="網頁設計作品" @keydown="onKey">
