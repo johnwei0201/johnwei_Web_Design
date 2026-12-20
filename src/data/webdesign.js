@@ -36,4 +36,5 @@ export const webdesignPC = [
   { src: 'images/webdesign/pc/10.webp', w: 1600, h: 900, title: '綠洲改版_世界副本-01' },
   { src: 'images/webdesign/pc/11.webp', w: 1600, h: 900, title: '綠洲改版_世界副本-02' },
   { src: 'images/webdesign/pc/12.webp', w: 1600, h: 900, title: '綠洲改版_世界副本-03' },
+  { src: 'images/webdesign/pc/13.webp', w: 1600, h: 3333, title: '預登網頁_PC' },
 ]
