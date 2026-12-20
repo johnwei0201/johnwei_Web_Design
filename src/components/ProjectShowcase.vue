@@ -166,6 +166,10 @@ function backToWorks() {
     /* 文字框高 21px，放在「上方系列輪播下緣 +5px」的位置，下緣再空 5px 才是圖片 */
     top: -23px;
     height: 21px;
+    /* Safari：上方系列輪播用了 3D 轉場，會被畫在獨立圖層上、蓋住這行字（輪播停下後才發生）。
+       讓麵包屑也有自己的圖層，固定畫在輪播之上 */
+    transform: translateZ(0);
+    will-change: transform;
     font-size: 0.85rem;
   }
 }
