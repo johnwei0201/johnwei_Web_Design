@@ -155,17 +155,17 @@ function backToWorks() {
 /* 手機：圖片比較窄，麵包屑放在圖片上方，不壓到圖 */
 @media (max-width: 860px) {
   .showcase {
-    /* 麵包屑的高度＋與圖片之間的空隙 */
-    --crumb-h: 2.9rem;
+    /* 圖片往下讓出的空間：麵包屑文字上下各留 5px（文字本身往上疊在區塊交界處） */
+    --crumb-h: 3px;
     /* 手機：展示框幾乎滿版（左右各留 12px），箭頭維持在畫面兩側原位、可以壓在圖上 */
     --box-w: calc(100vw - 24px);
     padding-top: var(--crumb-h);
   }
   /* 麵包屑佔滿圖片上方那條空間，並上下置中 */
   .crumb {
-    /* 往上 8px：讓文字落在「上方系列輪播下緣」和「圖片上緣」的正中間 */
-    top: -8px;
-    height: var(--crumb-h);
+    /* 文字框高 21px，放在「上方系列輪播下緣 +5px」的位置，下緣再空 5px 才是圖片 */
+    top: -23px;
+    height: 21px;
     font-size: 0.85rem;
   }
 }
