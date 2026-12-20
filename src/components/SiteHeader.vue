@@ -278,6 +278,13 @@ async function viewProjects() {
   .nav__link {
     padding: 1rem 0;
   }
+  /* 手機選單：底線與菱形貼近文字（文字下方約 5px） */
+  .nav__link::before {
+    bottom: calc(1rem - 1px);
+  }
+  .nav__link::after {
+    bottom: calc(1rem - 5px);
+  }
   .is-open .nav {
     opacity: 1;
     transform: none;
