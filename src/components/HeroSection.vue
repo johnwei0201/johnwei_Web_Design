@@ -24,7 +24,6 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
 })
 
-const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ behavior: 'smooth' })
 </script>
 
 <template>
@@ -54,15 +53,6 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
       </h1>
       <p class="hero__tagline">Bring the game world to life<br />with visual design.</p>
     </div>
-
-    <button class="scroll" @click="scrollToWorks" aria-label="捲動到作品區">
-      <svg class="scroll__mouse" viewBox="0 0 24 36" aria-hidden="true">
-        <rect x="1" y="1" width="22" height="34" rx="11" fill="none" stroke="currentColor" stroke-width="1.4" />
-        <line class="scroll__wheel" x1="12" y1="8" x2="12" y2="14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-      </svg>
-      <span>Scroll</span>
-      <i class="scroll__diamond"></i>
-    </button>
   </section>
 </template>
 
@@ -170,37 +160,6 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
   animation: rise 1.2s 0.25s var(--ease) both;
 }
 
-/* Scroll 指示 */
-.scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 1.1rem;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--f-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--c-text);
-}
-.scroll__mouse {
-  width: 22px;
-  color: var(--c-text);
-}
-.scroll__wheel {
-  animation: wheel 1.8s ease-in-out infinite;
-}
-.scroll__diamond {
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--c-gold);
-  transform: rotate(45deg);
-  animation: bob 1.8s ease-in-out infinite;
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -210,24 +169,6 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
   from {
     opacity: 0;
     transform: translateY(24px);
-  }
-}
-@keyframes wheel {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  70% {
-    transform: translateY(6px);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes bob {
-  50% {
-    transform: translateY(4px) rotate(45deg);
   }
 }
 
@@ -259,12 +200,6 @@ const scrollToWorks = () => document.getElementById('works')?.scrollIntoView({ b
   }
   .hero__shade {
     background: linear-gradient(180deg, rgba(8, 7, 18, 0.55), rgba(8, 7, 18, 0.2) 45%, rgba(8, 7, 18, 0.8));
-  }
-}
-/* 手機：不需要滑鼠往下捲的提示 */
-@media (max-width: 860px) {
-  .scroll {
-    display: none;
   }
 }
 </style>
