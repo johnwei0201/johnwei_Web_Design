@@ -1,20 +1,28 @@
 <script setup>
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import SectionTitle from '../components/SectionTitle.vue'
 import { asset } from '../utils'
-import { webdesign } from '../data/webdesign'
+import { webdesign, webdesignPC } from '../data/webdesign'
 
-// 網頁設計作品：直式（手機版）畫面的左右輪播。長頁面可以在框內上下捲動看完整頁
-const list = webdesign
-const total = list.length
+// 網頁設計作品的左右輪播：桌機放 PC 版（橫式），手機放 M 版（直式，長頁面可在框內上下捲動）
+const mq = window.matchMedia('(min-width: 861px)')
+const isPC = ref(mq.matches)
+const onMq = (e) => (isPC.value = e.matches)
+onMounted(() => mq.addEventListener('change', onMq))
+onBeforeUnmount(() => mq.removeEventListener('change', onMq))
+
+const list = computed(() => (isPC.value ? webdesignPC : webdesign))
+const total = computed(() => list.value.length)
 const index = ref(0)
+watch(isPC, () => (index.value = 0)) // 換成另一組圖時從第一張開始
 
 function offsetOf(i) {
-  let d = (((i - index.value) % total) + total) % total
-  if (d > total / 2) d -= total
+  const n = total.value
+  let d = (((i - index.value) % n) + n) % n
+  if (d > n / 2) d -= n
   return d
 }
-const go = (i) => (index.value = ((i % total) + total) % total)
+const go = (i) => (index.value = ((i % total.value) + total.value) % total.value)
 const next = () => go(index.value + 1)
 const prev = () => go(index.value - 1)
 
@@ -27,8 +35,11 @@ watch(index, async (i) => {
 })
 
 // 目前這張比框高（長頁面）→ 顯示「可上下捲動」提示
-const FRAME_RATIO = 1264 / 768 // 框的高寬比（手機設計稿比例）
-const isLong = computed(() => list[index.value].h / list[index.value].w > FRAME_RATIO + 0.05)
+const frameRatio = computed(() => (isPC.value ? 9 / 16 : 1264 / 768)) // 框的高寬比
+const isLong = computed(() => {
+  const it = list.value[index.value]
+  return it.h / it.w > frameRatio.value + 0.05
+})
 
 function onSlideClick(i) {
   if (offsetOf(i) !== 0) go(i)
@@ -61,7 +72,7 @@ function onKey(e) {
       <SectionTitle :text="list[index].title" style="text-transform: none; font-size: clamp(1rem, 1.3vw, 1.45rem); letter-spacing: 0.2em" />
     </header>
 
-    <div class="wd" tabindex="0" aria-roledescription="carousel" aria-label="網頁設計作品" @keydown="onKey">
+    <div class="wd" :class="{ 'wd--pc': isPC }" tabindex="0" aria-roledescription="carousel" aria-label="網頁設計作品" @keydown="onKey">
       <button class="arrow arrow--prev" aria-label="上一張" @click="prev">
         <img :src="asset('images/arrow-left.webp')" alt="" width="90" height="100" />
       </button>
@@ -249,6 +260,13 @@ function onKey(e) {
   margin-left: auto;
   font-size: 0.9rem;
   color: var(--c-text-dim);
+}
+
+/* 桌機（PC 版橫式畫面）：16:9 的框，寬度取「畫面寬的 64%」與「可用高度換算的寬」較小者 */
+.wd--pc {
+  --frame-w: min(64vw, calc((100svh - var(--header-h) - 10rem) * 16 / 9));
+  --frame-h: calc(var(--frame-w) * 9 / 16);
+  --gap: clamp(24px, 3vw, 56px);
 }
 
 /* 手機：框幾乎滿版，箭頭固定在畫面左右兩側（可以壓在圖上） */
