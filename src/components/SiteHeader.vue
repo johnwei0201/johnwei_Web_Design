@@ -289,6 +289,11 @@ async function viewProjects() {
   .nav__link::after {
     bottom: calc(1rem - 8px);
   }
+  /* 選單打開時不用模糊效果：iOS 上帶模糊的選單列會讓往下展開的選單項目點不到 */
+  .header.is-open {
+    backdrop-filter: none;
+    background: rgba(9, 8, 20, 0.96);
+  }
   .is-open .nav {
     opacity: 1;
     transform: none;

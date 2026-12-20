@@ -84,3 +84,8 @@ html.menu-open main,
 html.menu-open footer {
   pointer-events: none;
 }
+/* iOS 會把可在框內捲動的區塊（WEB DESIGN 的長頁面）做成原生捲動層，它會先吃掉觸控、
+   不管上面蓋著什麼；選單打開時先關掉框內捲動，這一層就不存在，點擊才會落在選單上 */
+html.menu-open .slide__scroll {
+  overflow: hidden !important;
+}
