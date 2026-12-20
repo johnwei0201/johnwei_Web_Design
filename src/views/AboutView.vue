@@ -14,7 +14,7 @@ const skills = [
 // 工作經驗（由新到舊）
 const experience = [
   {
-    title: '網頁設計師',
+    title: '網頁美術設計師',
     company: '一階廣告製作股份有限公司',
     note: '駐點遊戲橘子',
     role: '網頁設計師',
