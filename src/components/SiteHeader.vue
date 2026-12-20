@@ -15,6 +15,8 @@ const router = useRouter()
 const route = useRoute()
 const scrolled = ref(false)
 const menuOpen = ref(false)
+// 手機選單打開時，下面的頁面內容暫停接收觸控（iOS 上可捲動的區塊會搶走選單項目的點擊）
+watch(menuOpen, (open) => document.documentElement.classList.toggle('menu-open', open))
 
 // 在首頁時：作品區捲到畫面上半部就亮 WORK，否則亮 HOME
 const inWorks = ref(false)
@@ -264,6 +266,8 @@ async function viewProjects() {
   .nav {
     position: fixed;
     inset: var(--header-h) 0 auto;
+    /* 自己一個圖層，iOS 上確保疊在頁面內容（含可捲動區塊）之上 */
+    will-change: transform, opacity;
     flex-direction: column;
     align-items: center;
     gap: 0;

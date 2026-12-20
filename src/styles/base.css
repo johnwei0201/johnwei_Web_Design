@@ -78,3 +78,9 @@ button {
 html {
   touch-action: manipulation;
 }
+
+/* 手機選單打開時：頁面內容不接收觸控，點擊只會落在選單上 */
+html.menu-open main,
+html.menu-open footer {
+  pointer-events: none;
+}
