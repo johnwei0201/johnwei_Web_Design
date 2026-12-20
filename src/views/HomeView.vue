@@ -169,4 +169,12 @@ onBeforeUnmount(() => {
     inset: 0;
   }
 }
+/* 手機：麵包屑會往上疊到區塊交界處；Safari 會把超出區塊上緣的部分切掉，
+   所以把展示區的上緣往上延伸 16px（同時多 16px 內距，內容位置不變），讓麵包屑完整落在區塊內 */
+@media (max-width: 860px) {
+  .showcase-section {
+    margin-top: -16px;
+    padding-top: calc(clamp(0.6rem, 1.15vw, 1.3rem) + 16px);
+  }
+}
 </style>
