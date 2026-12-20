@@ -130,7 +130,8 @@ function onKey(e) {
 
 /* 輪播：框的高度幾乎填滿一個畫面，寬度照手機設計稿比例 */
 .wd {
-  --frame-h: clamp(420px, calc(100svh - var(--header-h) - 11rem), 1000px);
+  /* 比一個畫面高一點點（約加大 15%），往下捲一點就看到張數 */
+  --frame-h: clamp(483px, calc((100svh - var(--header-h) - 11rem) * 1.15), 1150px);
   --frame-w: min(86vw, calc(var(--frame-h) * 768 / 1264));
   --gap: clamp(28px, 4vw, 70px);
   position: relative;
