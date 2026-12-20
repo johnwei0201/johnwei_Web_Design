@@ -152,7 +152,7 @@ function onKey(e) {
 
     <!-- 查看目前中間這個系列的所有作品 -->
     <div class="works__cta">
-      <button class="cta" @click="emit('select', list[current])">View Projects</button>
+      <button class="cta" @click="emit('select', list[current])">{{ list[current].button || list[current].title }}</button>
     </div>
   </div>
 </template>
@@ -186,7 +186,7 @@ function onKey(e) {
   font-family: var(--f-display);
   font-size: clamp(0.95rem, 1.4vw, 1.5rem);
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: none; /* 顯示系列名稱，照原樣（例如「其他banner」不轉大寫） */
   color: var(--c-gold-light);
   isolation: isolate;
   transition: color 0.3s;

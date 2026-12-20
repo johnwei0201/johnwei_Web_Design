@@ -68,17 +68,11 @@ function backToWorks() {
 
 <template>
   <div class="showcase" :style="{ '--cr': curRatio }" tabindex="0" aria-roledescription="carousel" :aria-label="work.title" @keydown="onKey">
-    <!-- 麵包屑：WORK 可以點，回到選系列；系列 LOGO 只顯示 -->
+    <!-- 麵包屑：WORK 可以點，回到選系列；系列名稱只顯示 -->
     <nav class="crumb" aria-label="目前位置">
       <button type="button" class="crumb__link" @click="backToWorks">Work</button>
       <span class="crumb__sep" aria-hidden="true">›</span>
-      <img
-        class="crumb__logo"
-        :class="`crumb__logo--${work.id}`"
-        :src="asset(`images/logos/${work.id}.webp`)"
-        :alt="work.title"
-        aria-current="page"
-      />
+      <span class="crumb__name" aria-current="page">{{ work.button || work.title }}</span>
     </nav>
 
     <button v-if="total > 1" class="arrow arrow--prev" aria-label="上一張" @click="prev">
@@ -161,7 +155,7 @@ function backToWorks() {
 /* 手機：圖片比較窄，麵包屑放在圖片上方，不壓到圖 */
 @media (max-width: 860px) {
   .showcase {
-    /* 麵包屑的高度＋與圖片之間的空隙，避免 LOGO 壓到圖 */
+    /* 麵包屑的高度＋與圖片之間的空隙 */
     --crumb-h: 2.9rem;
     /* 手機：展示框幾乎滿版（左右各留 12px），箭頭維持在畫面兩側原位、可以壓在圖上 */
     --box-w: calc(100vw - 24px);
@@ -169,8 +163,8 @@ function backToWorks() {
   }
   /* 麵包屑佔滿圖片上方那條空間，並上下置中 */
   .crumb {
-    /* 往上 9px：讓它落在「上方系列輪播下緣」和「圖片上緣」的正中間 */
-    top: -9px;
+    /* 往上 8px：讓文字落在「上方系列輪播下緣」和「圖片上緣」的正中間 */
+    top: -8px;
     height: var(--crumb-h);
     font-size: 0.85rem;
   }
@@ -194,17 +188,6 @@ function backToWorks() {
 }
 .crumb__sep {
   font-size: 1.3em;
-}
-/* 系列 LOGO：取代文字 */
-.crumb__logo {
-  display: block;
-  height: clamp(30px, 2.6vw, 46px);
-  width: auto;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
-}
-/* 天堂R 的 LOGO 是上下三行的方形，需要高一點才看得清楚 */
-.crumb__logo--lineage-r {
-  height: clamp(46px, 4vw, 70px);
 }
 .frame {
   /* 展示列橫跨整個畫面寬，左右可以看到上一張 / 下一張 */
@@ -372,13 +355,10 @@ function backToWorks() {
     left: calc(50% + 50vw - 20px);
   }
 }
-/* 手機：LOGO 高度限制在麵包屑那條空間內 */
-@media (max-width: 860px) {
-  .crumb__logo {
-    height: 28px;
-  }
-  .crumb__logo--lineage-r {
-    height: 42px;
-  }
+/* 麵包屑的系列名稱（文字，不用 LOGO） */
+.crumb__name {
+  color: var(--c-gold-light);
+  text-transform: none;
+  letter-spacing: 0.12em;
 }
 </style>

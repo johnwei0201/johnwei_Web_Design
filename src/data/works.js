@@ -18,6 +18,7 @@ export const works = [
   {
     id: 'lineage-m',
     title: '天堂M',
+    button: '天堂M', // 選系列輪播下方按鈕的文字
     cover: 'images/works/covers/lineage-m.webp',
     // banner_天M 資料夾的作品（依編號排序）
     images: [
@@ -57,6 +58,7 @@ export const works = [
   {
     id: 'lineage-r',
     title: '天堂R',
+    button: '天堂R',
     cover: 'images/works/covers/lineage-r.webp',
     images: [
       'images/works/lineage-r/01.webp',
@@ -84,6 +86,7 @@ export const works = [
   {
     id: 'prasia',
     title: '波拉西亞戰記',
+    button: '波拉西亞',
     cover: 'images/works/covers/prasia.webp',
     images: [
       'images/works/prasia/01.webp',
@@ -110,6 +113,7 @@ export const works = [
   {
     id: 'other',
     title: 'Other',
+    button: '其他banner',
     cover: 'images/works/covers/other.webp',
     images: [
       'images/works/other/01.webp',
