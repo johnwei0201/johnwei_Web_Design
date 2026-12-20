@@ -50,7 +50,6 @@ export const works = [
       'images/works/lineage-m/26.webp',
       'images/works/lineage-m/27.webp',
       'images/works/lineage-m/28.webp',
-      'images/works/lineage-m/29.webp',
     ],
   },
   {
