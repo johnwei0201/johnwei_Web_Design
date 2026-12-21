@@ -117,11 +117,11 @@ onBeforeUnmount(() => {
 
 /* 景深（桌機、手機都有）：背景稍微模糊、騎士保持清晰；背景略放大，讓模糊的邊緣被裁掉不露出透明邊 */
 .layer--bg {
-  filter: blur(2px);
+  filter: blur(2.2px);
   transform: translateY(calc(var(--shift, 0) * -8% / 1.09)) scale(1.03);
 }
 .hero__bg {
-  filter: brightness(0.42) saturate(1.15) hue-rotate(12deg) blur(2.8px);
+  filter: brightness(0.42) saturate(1.15) hue-rotate(12deg) blur(3.1px);
 }
 
 .hero__shade {
