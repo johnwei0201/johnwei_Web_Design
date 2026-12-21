@@ -81,7 +81,7 @@ export const works = [
   {
     id: 'prasia',
     title: '波拉西亞戰記',
-    button: '波拉西亞',
+    button: '波拉西亞戰記',
     cover: 'images/works/covers/prasia.webp',
     images: [
       'images/works/prasia/01.webp',
